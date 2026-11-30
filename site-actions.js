@@ -15,6 +15,7 @@ class SiteActions {
   static registerActions(actions) {
     actions.register(SiteActions.readStateAction());
     actions.register(SiteActions.checkPriceAction());
+    actions.register(SiteActions.resaleTermsAction());
   }
 
   /**
@@ -23,7 +24,20 @@ class SiteActions {
   static readStateAction() {
     return {
       name: "get_club_state",
-      description: "Read Pier Nine Comedy's events (ids, titles, dates, times, per-buyer limits), each event's resale rule, and each seat tier's face value, fees, what the buyer paid and the resale cap per ticket, all from the club's published terms file; also the page's contact facts and the last check made on this page. Call it before answering about any of these.",
+      description: "Read Pier Nine Comedy's events (ids, titles, dates, times, per-buyer limits), each event's resale rule, and each seat tier's face value, fees, the price with fees and the resale cap per ticket, all from the club's published terms file; also the page's contact facts and the last check made on this page. Call it before answering about any of these.",
+      effect: "read",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: SiteActions.readState,
+    };
+  }
+
+  /**
+   * :return: The read every Face Value organizer shares under one name, also on the page.
+   */
+  static resaleTermsAction() {
+    return {
+      name: "get_resale_terms",
+      description: "Read this organizer's published resale terms as a table: events, seat tiers with face value, fees, price with fees and resale cap per ticket, and each event's resale rule. The same data as website_get_club_state, under the name every organizer shares. Changes nothing.",
       effect: "read",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: SiteActions.readState,

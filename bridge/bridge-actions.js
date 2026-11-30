@@ -31,7 +31,7 @@ class BridgeActions {
   static readStateAction() {
     return {
       name: "get_club_state",
-      description: "Read Pier Nine Comedy's events (ids, titles, dates, times, per-buyer limits), each event's resale rule, and each seat tier's face value, fees, what the buyer paid and the resale cap per ticket, all from the club's published terms file. Changes nothing. Call it before answering about any of these.",
+      description: "Read Pier Nine Comedy's events (ids, titles, dates, times, per-buyer limits), each event's resale rule, and each seat tier's face value, fees, the price with fees and the resale cap per ticket, all from the club's published terms file. Changes nothing. Call it before answering about any of these.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.EVERY_SITE,
