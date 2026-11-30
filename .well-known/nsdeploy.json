@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pier_nine_comedy",
+      "front_man": "pier_nine_assistant",
+      "aliases": [
+        "pier_nine_comedy",
+        "pier_nine_assistant"
+      ],
+      "url": "pier_nine_comedy"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

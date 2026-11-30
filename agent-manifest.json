@@ -1,0 +1,79 @@
+{
+  "brand": "Pier Nine Comedy Assistant",
+  "networks": [
+    {
+      "name": "pier_nine_comedy",
+      "front_man": "pier_nine_assistant",
+      "hocon": "./pier_nine_comedy.network.json",
+      "description": "Ask about Pier Nine Comedy's shows, face values, fees and resale caps, and check a resale price against the club's own terms.",
+      "tags": [
+        "agentified-website",
+        "ticket-resale",
+        "face-value"
+      ],
+      "sample_queries": [
+        "What can I resell a General ticket for at Dockside Comedy Night on 20 February?",
+        "Someone is selling 2 Front Row tickets for Dockside Comedy Night for 50 dollars each. Is that within your cap?",
+        "Can I resell my Open Mic ticket for 10 dollars?",
+        "Can you sell me a ticket?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites may call this network; its bridge shares two public reads with every site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pier_nine_comedy",
+    "front_man": "pier_nine_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#7a2e12"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pier_nine_comedy",
+        "front_man": "pier_nine_assistant",
+        "aliases": [
+          "pier_nine_comedy",
+          "pier_nine_assistant"
+        ],
+        "url": "pier_nine_comedy"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_club_state",
+      "check_resale_price",
+      "get_resale_terms"
+    ]
+  }
+}

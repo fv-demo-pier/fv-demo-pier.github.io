@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "pier_nine_comedy"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

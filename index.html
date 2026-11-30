@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pier Nine Comedy: shows, face values and resale terms</title>
+    <meta name="description" content="Pier Nine Comedy publishes each event's face values and resale cap in one public file, so any resale site or fan's agent can check a price against it. A made-up comedy club for a demo.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="brand">Pier Nine Comedy</p>
+      <nav aria-label="Main navigation"><a href="#events">Events</a><a href="#check">Check a resale price</a><a href="#terms">Our terms file</a><a href="#assistant">Ask us</a></nav>
+    </header>
+    <main>
+      <section class="hero">
+        <h1>Our resale rule fits in one line, and in one file.</h1>
+        <p>Every event's face value, fees and resale cap is in one public file, <a href="resale-terms.json" data-fact="terms_file">resale-terms.json</a>. Resale sites and fans' AI agents can read it, or ask our assistant, before a ticket changes hands.</p>
+        <p class="demo-note">Demo site: Pier Nine, its shows and prices are made up. No ticket is sold here.</p>
+      </section>
+
+      <section id="events" aria-labelledby="events-heading">
+        <h2 id="events-heading">Events and resale caps</h2>
+        <p>Terms updated <span id="terms-updated">…</span>. "Buyer paid" is face value plus fees. The cap is the most a ticket may be resold for under our terms.</p>
+        <div id="events-body"><noscript>Please enable JavaScript to see the events, or open resale-terms.json.</noscript></div>
+      </section>
+
+      <section id="check" aria-labelledby="check-heading">
+        <h2 id="check-heading">Check a resale price</h2>
+        <form id="check-form" class="check-form">
+          <label>Event <select id="check-event" name="event" required></select></label>
+          <label>Seat tier <select id="check-tier" name="tier" required></select></label>
+          <label>Tickets <input name="quantity" type="number" min="1" max="50" value="2" required></label>
+          <label>Asked price <input name="price" type="number" min="0.01" step="0.01" value="150" required></label>
+          <label>The price is
+            <select name="basis">
+              <option value="per_ticket">per ticket</option>
+              <option value="total">for all tickets</option>
+              <option value="unknown">not stated</option>
+            </select>
+          </label>
+          <button type="submit">Check against our terms</button>
+        </form>
+        <div id="check-result" class="check-result" aria-live="polite"></div>
+      </section>
+
+      <section id="terms" aria-labelledby="terms-heading">
+        <h2 id="terms-heading">Our terms file</h2>
+        <p>The file follows the open <a href="https://namkg-blip.github.io/face-value/terms-format.html" data-fact="terms_format">face-value-terms format</a>: per event, the seat tiers with face value and fees, the per-buyer limit, and the resale rule (allowed or not, cap percent, and whether the cap counts fees). Our numbers are the only ones we vouch for: we do not judge any law.</p>
+        <p>Questions: <a href="mailto:boxoffice@fernquay.invalid" data-fact="contact">boxoffice@fernquay.invalid</a> (a demo address that does not exist).</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Pier Nine Comedy</h2>
+        <p>Ask about our events, face values, fees and resale caps, or paste a resale listing and the assistant checks it with our own code. Resale sites and other agents can call this assistant too.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Pier Nine Comedy is a made-up comedy club for the Open Agentic Web Challenge. The assistant runtime is Cognizant AI Lab's, under the Apache License 2.0 (runtime/LICENSE.txt).</p>
+    </footer>
+  </body>
+</html>
