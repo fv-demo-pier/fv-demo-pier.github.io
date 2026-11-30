@@ -28,7 +28,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only. Other sites may call this network; its bridge shares two public reads with every site."
+    "note": "Local agents and page-local actions only. Other sites may call this network; its bridge shares three public reads with every site."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

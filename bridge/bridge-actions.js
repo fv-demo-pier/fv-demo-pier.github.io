@@ -5,7 +5,7 @@ import { ClubData } from "../js/club-data.js";
 import { ListingSchema } from "../js/listing-schema.js";
 
 /**
- * Shares the club's two reads with every site. Both return only what the club's public
+ * Shares the club's three reads with every site. Both return only what the club's public
  * page and terms file already show, and neither depends on a visitor: face values, caps,
  * and the club's own price check on a listing the caller describes.
  */

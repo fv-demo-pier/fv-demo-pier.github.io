@@ -69,7 +69,7 @@ class ClubPage {
       const table = document.createElement("table");
       const head = document.createElement("thead");
       const headRow = document.createElement("tr");
-      for (const label of ["Seat tier", "Face value", "Fees", "Buyer paid", "Resale cap per ticket"]) {
+      for (const label of ["Seat tier", "Face value", "Fees", "Price with fees", "Resale cap per ticket"]) {
         const th = document.createElement("th");
         th.scope = "col";
         th.textContent = label;
@@ -137,7 +137,7 @@ class ClubPage {
     if (result.readings) {
       for (const r of result.readings) {
         const over = r.over_cap_total > 0 ? `${r.over_cap_total.toFixed(2)} ${result.currency} over the cap in total` : "within the cap";
-        lines.push(`${r.basis === "total" ? "If the price is for all tickets" : "Per ticket"}: ${r.per_ticket.toFixed(2)} ${result.currency}, ${r.ratio_to_price_paid}x what the buyer paid (${r.ratio_to_face_value}x face value), ${over}`);
+        lines.push(`${r.basis === "total" ? "If the price is for all tickets" : "Per ticket"}: ${r.per_ticket.toFixed(2)} ${result.currency}, ${r.ratio_to_price_paid}x the listed price with fees (${r.ratio_to_face_value}x face value), ${over}`);
       }
     }
     out.replaceChildren(...lines.map((line, i) => {
